@@ -56,11 +56,12 @@ $(BUILD)/kernel.bin: $(BUILD)/kernel.elf
 	$(OBJCOPY) -O binary $< $@
 
 $(BUILD)/kernel.img: $(BUILD)/bootloader.bin $(BUILD)/kernel.bin
-	cat $^ > $@
-
+	dd if=/dev/zero of=$(BUILD)/kernel.img bs=512 count=2880 conv=notrunc
+	dd if=$(BUILD)/bootloader.bin of=$(BUILD)/kernel.img bs=512 seek=0 conv=notrunc
+	dd if=$(BUILD)/kernel.bin of=$(BUILD)/kernel.img bs=512 seek=1 conv=notrunc
 
 run: $(BUILD)/kernel.img
-	qemu-system-i386 $<
+	qemu-system-i386 -M pc -drive file=$<,format=raw
 
 clean:
 	rm -rf $(BUILD)

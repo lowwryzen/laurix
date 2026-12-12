@@ -25,13 +25,13 @@ start:
 mov ah, 0x41
 mov dl, [boot_drive]
 mov bx, 0x55AA
-
 int 0x13
 jc load_kernel_floppy
+cmp bx, 0xAA55
+jne load_kernel_floppy
 
 load_kernel:
     mov si, dap
-
     mov dl, [boot_drive]
     mov ah, 0x42
     int 0x13
