@@ -13,6 +13,7 @@ ir0:
 
 ir21:
     pushad
+    
     call keyboard_handler
 
     mov al, 0x20

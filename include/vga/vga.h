@@ -23,11 +23,17 @@ enum vga_color {
 };
 
 uint16_t get_current_vga();
+uint16_t *get_vga_ptr();
 
 void vga_set_color(uint8_t fg, uint8_t bg);
+
 void vga_putchar(char c);
 void vga_print(const char* s);
 void vga_println(const char* s);
+
 void vga_clean(uint16_t back);
+
+void vga_newline();
+void vga_clear();
 
 #endif

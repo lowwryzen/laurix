@@ -12,6 +12,10 @@ uint16_t get_current_vga(){
     return cursor;
 }
 
+uint16_t *get_vga_ptr(){
+    return (uint16_t*)0xb8000;
+}
+
 void vga_set_color(uint8_t fg, uint8_t bg) {
     current_color = fg | (bg << 4);
 }
@@ -32,10 +36,23 @@ void vga_print(const char* s) {
 
 void vga_println(const char* s){
     vga_print(s);
-    cursor = ((cursor + (VGA_WIDTH-1)*2) / (VGA_WIDTH*2)) * (VGA_WIDTH*2);
+    vga_newline();
 }
 
 void vga_clean(uint16_t back){
     if (cursor > 0)
-        vga[--cursor] = VGA_BLACK | (VGA_BLACK << 8);
+    vga[--cursor] = VGA_BLACK | (VGA_BLACK << 8);
+}
+
+void vga_newline(){
+    cursor = ((cursor + (VGA_WIDTH-1)*2) / (VGA_WIDTH*2)) * (VGA_WIDTH*2);
+}
+
+void vga_clear(){
+    vga_set_color(VGA_BLACK, VGA_BLACK);
+
+    for(int i=0; i < VGA_WIDTH * VGA_HEIGHT; i++){
+        vga_putchar(' ');
+    };
+
 }

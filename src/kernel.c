@@ -6,6 +6,8 @@
 extern void pic_remap();
 
 void lau_main() {
+    vga_clear();
+
     set_idt_entry(&ir0, (uint8_t)0x8E, (uint8_t)0);
     set_idt_entry(&ir21, (uint8_t)0x8E, (uint8_t)0x21);
 
@@ -17,5 +19,5 @@ void lau_main() {
     pic_remap();
     asm("sti");
 
-    init_shell();
+    run_shell();
 }

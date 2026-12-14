@@ -54,7 +54,7 @@ load_kernel_floppy:
     mov cl, 2
     mov dh, 0
     mov dl, [boot_drive]
-    xor bx, bx        
+    xor bx, bx
     mov es, bx
 
     mov byte[sector_count], 4
@@ -144,10 +144,10 @@ protected_mode_entry:
 
 load_kernel_error:
     mov cl, ah
-    
+
     mov si, load_error_msg
     call println
-    
+
     mov si, error_code_msg
     call println
 
@@ -161,16 +161,16 @@ println:
 
     loop:
         mov al, byte [si]
-        
+
         cmp al, 0
         je newline
-        
+
         mov ah, 0x0E
         int 0x10
 
         inc si
         jmp loop
-        
+
     newline:
         mov al, 0x0D
         int 0x10
@@ -198,12 +198,12 @@ clear_screen:
 
 sleep:
     mov ah, 0x86
-    
+
     ; temporary aproximated 1 second
 
     mov cx, 0x000F ; high 1 second
     mov dx, 0x4240 ; lower 1 second
-    
+
     int 0x15
 
     ret
@@ -221,4 +221,4 @@ error_code_msg db "Error code: ", 0
 error_code_buff db "000", 0
 
 times 510 - ($ - $$) db 0
-dw 0xAA55	 
+dw 0xAA55
