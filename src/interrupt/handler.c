@@ -1,65 +1,57 @@
 #include "interrupt/handler.h"
 #include "shell/keyboard.h"
 
-void division_error_handler(){
+char *error_msgs[32] = {
+    [0] = "[ERROR] Zero Division Fault",
+    [1] = "[ERROR] Debug exception",
+    [2] = "NMI Interrupt",
+    [3] = "Breakpoint",
+    [4] = "[WARNING] Overflow",
+    [5] = "[ERROR] Bound Range Exceeded",
+    [6] = "[ERROR] Invalid Opcode Fault",
+    [7] = "[ERROR] Device not available",
+    [8] = "[ERROR] Double Fault",
+    [9] = "[ERROR] Coprocessor segment overrun",
+    [10] = "[ERROR] Invalid TSS Fault",
+    [11] = "[ERROR] Segment not present",
+    [12] = "[ERROR] Stack Segmentation Fault",
+    [13] = "[ERROR] General Protecton Fault",
+    [14] = "[ERROR] Page Fault"
+};
+
+void isr_handler(uint32_t cpu_state[10]){
     vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[ERROR] Zero Division Fault");
+    vga_println(error_msgs[cpu_state[INT]]);
+
+    switch (cpu_state[INT]){
+        case 8:
+            break;
+        case 10:
+            break;
+        case 11:
+            break;
+        case 12:
+            break;
+        case 13:
+            break;
+        case 14:
+            break;
+        case 17:
+            break;
+    }
 }
-void debug_exception_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[ERROR] Debug exception");
-}
-void nmi_interrupt_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("NMI Interrupt");
-}
-void breakpoint_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("Breakpoint");
-}
-void overflow_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[WARNING] Overflow");
-}
-void bound_range_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[ERROR] Bound Range Exceeded");
-}
-void invalid_opcode_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[ERROR] Invalid Opcode Fault");    
-}
-void device_not_available_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[ERROR] Device not available");    
-}
+
 void double_fault(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[ERROR] Double Fault");
-}
-void coprocessor_seg_overrun_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[ERROR] Coprocessor segment overrun");
 }
 void invalid_tss_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[ERROR] Invalid TSS Fault");
 }
 void segment_not_present_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[ERROR] Segment not present");
 }
 void stack_segfault_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[ERROR] Stack Segmentation Fault");
 }
 void general_protection_fault_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[ERROR] General Protecton Fault");
 }
 void page_fault_handler(){
-    vga_set_color(VGA_LIGHT_RED, VGA_BLACK);
-    vga_print("[ERROR] Page Fault");
 }
 
 void keyboard_handler(){

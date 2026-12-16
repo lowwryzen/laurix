@@ -1,13 +1,6 @@
-extern division_error_handler
-extern debug_exception_handler
-extern nmi_interrupt_handler
-extern breakpoint_handler
-extern overflow_handler
-extern bound_range_handler
-extern invalid_opcode_handler
-extern device_not_available_handler
+extern isr_handler
+
 extern double_fault
-extern coprocessor_seg_overrun_handler
 extern invalid_tss_handler
 extern segment_not_present_handler
 extern stack_segfault_handler;
@@ -15,160 +8,108 @@ extern general_protection_fault_handler
 extern page_fault_handler
 extern keyboard_handler
 
-global isr0
-global isr1
-global isr2
-global isr3
-global isr4
-global isr5
-global isr6
-global isr7
-global isr8
-global isr9
-global isr10
-global isr11
-global isr12
-global isr13
-global isr14
-global isr15
-global isr16
-global isr17
-global isr18
-global isr19
-global isr20
-global isr21
-global isr22
-global isr23
-global isr24
-global isr25
-global isr26
-global isr27
-global isr28
-global isr29
-global isr30
-global isr31
+global isr_generic
+global isr_table
 
 global irq1
 
-isr0:
+isr_generic:
     pushad
-    
-    call division_error_handler
+
+    push esp
+    call isr_handler
+    pop esp
 
     popad
+    add esp, 8
     iret
+
+isr_table:
+    dd isr0
+    dd isr1
+    dd isr2
+    dd isr3
+    dd isr4
+    dd isr5
+    dd isr6
+    dd isr7
+    dd isr8
+    dd isr9
+    dd isr10
+    dd isr11
+    dd isr12
+    dd isr13
+    dd isr14
+
+isr0:
+    push 0
+    push 0
+    jmp isr_generic
 
 isr1:
-    pushad
-    
-    call debug_exception_handler
-
-    popad
-    iret
+    push 0
+    push 1
+    jmp isr_generic
 
 isr2:
-    pushad
-    
-    call nmi_interrupt_handler
-
-    popad
-    iret
+    push 0
+    push 2
+    jmp isr_generic
 
 isr3:
-    pushad
-    
-    call breakpoint_handler
-
-    popad
-    iret
+    push 0
+    push 3
+    jmp isr_generic
 
 isr4:
-    pushad
-    
-    call overflow_handler
-
-    popad
-    iret
+    push 0
+    push 4
+    jmp isr_generic
 
 isr5:
-    pushad
-    
-    call bound_range_handler
-
-    popad
-    iret
+    push 0
+    push 5
+    jmp isr_generic
 
 isr6:
-    pushad
-    
-    call invalid_opcode_handler
-
-    popad
-    iret
+    push 0
+    push 6
+    jmp isr_generic
 
 isr7:
-    pushad
-    
-    call device_not_available_handler
-
-    popad
-    iret
+    push 0
+    push 7
+    jmp isr_generic
 
 isr8:
-    pushad
-    
-    call double_fault
-
-    popad
-    iret
+    push 8
+    jmp isr_generic
 
 isr9:
-    pushad
-    
-    call coprocessor_seg_overrun_handler
-
-    popad
-    iret
+    push 0
+    push 9
+    jmp isr_generic
 
 isr10:
-    pushad
-    
-    call invalid_tss_handler
-
-    popad
-    iret
+    push 10
+    jmp isr_generic
 
 isr11:
-    pushad
+    push 11
     
-    call segment_not_present_handler
-
-    popad
-    iret
+    jmp isr_generic
 
 isr12:
-    pushad
-    
-    call stack_segfault_handler
-
-    popad
-    iret
+    push 12
+    jmp isr_generic
 
 isr13:
-    pushad
-    
-    call general_protection_fault_handler
-
-    popad
-    iret
+    push 13
+    call isr_generic
 
 isr14:
-    pushad
-    
-    call page_fault_handler
-
-    popad
-    iret
+    push 14
+    call isr_generic
 
 
 irq1:
